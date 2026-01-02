@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Order Tracking - Marrakech Food Delivery</title>
+  <meta name="description" content="Track your food delivery in real-time.">
+  
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  
+  <!-- FontAwesome 6 -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  
+  <!-- Animate.css -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css">
+  
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="css/custom.css">
+  
+  <!-- Custom Tailwind Config -->
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            primary: '#dc2626',
+            secondary: '#ea580c',
+            accent: '#f59e0b',
+            moroccan: {
+              red: '#dc2626',
+              orange: '#ea580c',
+              gold: '#f59e0b',
+              green: '#16a34a'
+            }
+          }
+        }
+      }
+    }
+  </script>
+</head>
+<body class="bg-gray-50 text-gray-900">
+  
+  <!-- Navigation -->
+ <nav class="bg-white shadow-lg sticky top-0 z-40">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex justify-between h-16">
+        <div class="flex items-center">
+          <i class="fas fa-utensils text-primary text-2xl mr-3"></i>
+          <a href="#" class="font-bold text-xl">Marrakech Food</a>
+        </div>
+        
+        <div class="flex items-center space-x-4">
+
+          <!--links -->
+          <div class="hidden md:flex space-x-4">
+            <a href="index.html" class="text-primary font-medium">Home</a>
+            <a href="menu.html" class="text-gray-600 hover:text-primary transition-colors">Menu</a>
+            <a href="order-tracking.html" class="text-gray-600 hover:text-primary transition-colors">Track Order</a>
+          </div>
+          <button onclick="openCart()" class="relative p-2 text-gray-600 hover:text-primary transition-colors">
+            <i class="fas fa-shopping-cart text-xl"></i>
+            <span id="cart-count" class="absolute -top-1 -right-1 bg-primary text-white text-xs rounded-full h-5 w-5 flex items-center justify-center">0</span>
+          </button>
+          
+          <button onclick="toggleMobileMenu()" class="md:hidden p-2 text-gray-600">
+            <i class="fas fa-bars text-xl"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+    
+    <!-- Mobile Menu -->
+    <div id="mobile-menu" class="hidden md:hidden bg-white border-t">
+      <div class="px-2 pt-2 pb-3 space-y-1">
+        <a href="index.html" class="block px-3 py-2 text-primary font-medium">Home</a>
+        <a href="menu.html" class="block px-3 py-2 text-gray-600 hover:text-primary">Menu</a>
+        <a href="order-tracking.html" class="block px-3 py-2 text-gray-600 hover:text-primary">Track Order</a>
+      </div>
+    </div>
+  </nav>
+  <!-- Tracking Header -->
+  <section class="bg-gradient-to-r from-primary to-secondary text-white py-12">
+    <div class="max-w-7xl mx-auto px-4 text-center">
+      <h1 class="text-4xl md:text-5xl font-bold mb-4 animate__animated animate__fadeInDown">
+        Order Tracking
+      </h1>
+      <p class="text-xl animate__animated animate__fadeInUp">
+        Track your delivery in real-time
+      </p>
+    </div>
+  </section>
+  
+  <!-- Order Tracking -->
+  <main class="max-w-4xl mx-auto px-4 py-8">
+    
+    <!-- Order Search -->
+    <div class="bg-white rounded-lg shadow-lg p-6 mb-8">
+      <h2 class="text-xl font-semibold mb-4">Find Your Order</h2>
+      
+      <div class="flex flex-col sm:flex-row gap-4">
+        <input type="text" 
+               id="order-search" 
+               placeholder="Enter order ID or phone number"
+               class="flex-1 px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent">
+        
+        <button onclick="searchOrder()" 
+                class="bg-primary hover:bg-red-700 text-white font-bold py-2 px-6 rounded-lg transition-colors">
+          <i class="fas fa-search mr-2"></i>
+          Search
+        </button>
+      </div>
+    </div>
+    
+    <!-- Current Order Display -->
+    <div id="current-order" class="hidden">
+      <div class="bg-white rounded-lg shadow-lg p-6 mb-8">
+        <h2 class="text-xl font-semibold mb-4">Current Order</h2>
+        
+        <div id="order-details">
+          <!-- Order details will be loaded here -->
+        </div>
+      </div>
+    </div>
+    
+    <!-- Recent Orders -->
+    <div class="bg-white rounded-lg shadow-lg p-6">
+      <h2 class="text-xl font-semibold mb-4">Recent Orders</h2>
+      
+      <div id="recent-orders" class="space-y-4">
+        <!-- Recent orders will be loaded here -->
+      </div>
+      
+      <!-- Empty State -->
+      <div id="no-orders" class="text-center py-8 hidden">
+        <i class="fas fa-inbox text-6xl text-gray-300 mb-4"></i>
+        <h3 class="text-xl font-semibold text-gray-600 mb-2">No orders found</h3>
+        <p class="text-gray-500 mb-4">You haven't placed any orders yet</p>
+        <a href="menu.html" class="inline-block bg-primary hover:bg-red-700 text-white font-bold py-2 px-6 rounded-lg transition-colors">
+          Order Now
+        </a>
+      </div>
+    </div>
+    
+  </main>
+  
+  <!-- Footer -->
+  <footer class="bg-gray-800 text-white py-8 mt-16">
+    <div class="max-w-7xl mx-auto px-4 text-center">
+      <p>&copy; 2026 Marrakech Food Delivery. All rights reserved.</p>
+    </div>
+  </footer>
+  
+  <!-- JavaScript -->
+  <script src="js/storage.js"></script>
+  <script src="js/tracking.js"></script>
+  <script src="js/cart.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

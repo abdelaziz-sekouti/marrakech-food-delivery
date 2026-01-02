@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Marrakech Food Delivery - Authentic Moroccan Cuisine</title>
+  <meta name="description" content="Order authentic Moroccan food delivered to your home. Pizza, burgers, tajines and more.">
+  
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  
+  <!-- FontAwesome 6 -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  
+  <!-- Animate.css -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css">
+  
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="css/custom.css">
+  
+  <!-- Custom Tailwind Config -->
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            primary: '#dc2626',
+            secondary: '#ea580c',
+            accent: '#f59e0b',
+            moroccan: {
+              red: '#dc2626',
+              orange: '#ea580c',
+              gold: '#f59e0b',
+              green: '#16a34a'
+            }
+          },
+          fontFamily: {
+            'arabic': ['Noto Sans Arabic', 'sans-serif']
+          }
+        }
+      }
+    }
+  </script>
+</head>
+<body class="bg-gray-50 text-gray-900">
+  
+  <!-- Navigation -->
+  <nav class="bg-white shadow-lg sticky top-0 z-40">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex justify-between h-16">
+        <div class="flex items-center">
+          <i class="fas fa-utensils text-primary text-2xl mr-3"></i>
+          <span class="font-bold text-xl">Marrakech Food</span>
+
+        </div>
+        
+        <div class="flex items-center space-x-4">
+
+          <!--links -->
+          <div class="hidden md:flex space-x-4">
+            <a href="index.html" class="text-primary font-medium">Home</a>
+            <a href="menu.html" class="text-gray-600 hover:text-primary transition-colors">Menu</a>
+            <a href="order-tracking.html" class="text-gray-600 hover:text-primary transition-colors">Track Order</a>
+          </div>
+          <button onclick="openCart()" class="relative p-2 text-gray-600 hover:text-primary transition-colors">
+            <i class="fas fa-shopping-cart text-xl"></i>
+            <span id="cart-count" class="absolute -top-1 -right-1 bg-primary text-white text-xs rounded-full h-5 w-5 flex items-center justify-center">0</span>
+          </button>
+          
+          <button onclick="toggleMobileMenu()" class="md:hidden p-2 text-gray-600">
+            <i class="fas fa-bars text-xl"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+    
+    <!-- Mobile Menu -->
+    <div id="mobile-menu" class="hidden md:hidden bg-white border-t">
+      <div class="px-2 pt-2 pb-3 space-y-1">
+        <a href="index.html" class="block px-3 py-2 text-primary font-medium">Home</a>
+        <a href="menu.html" class="block px-3 py-2 text-gray-600 hover:text-primary">Menu</a>
+        <a href="order-tracking.html" class="block px-3 py-2 text-gray-600 hover:text-primary">Track Order</a>
+      </div>
+    </div>
+  </nav>
+  
+  <!-- Hero Section -->
+  <section class="relative h-screen bg-gradient-to-r from-primary to-secondary">
+    <div class="absolute inset-0">
+      <img src="https://plus.unsplash.com/premium_photo-1663091178039-58d1a7bd3667?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8NXx8cmVzdGF1cmFudCUyMGtpdGNoZW58ZW58MHx8MHx8fDA%3D" 
+           alt="Moroccan Food" 
+           class="w-full h-full object-cover opacity-50">
+    </div>
+    
+    <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-full flex items-center">
+      <div class="text-center animate__animated animate__fadeInUp">
+        <h1 class="text-4xl md:text-6xl font-bold text-white mb-4">
+          Authentic Moroccan Cuisine
+        </h1>
+        <p class="text-xl md:text-2xl text-white mb-8">
+          Delivered fresh to your doorstep
+        </p>
+        <a href="menu.html" 
+           class="inline-block bg-accent hover:bg-amber-600 text-white font-bold py-3 px-8 rounded-full text-lg transition-all transform hover:scale-105 animate__animated animate__pulse animate__infinite">
+          <i class="fas fa-utensils mr-2"></i>
+          Order Now
+        </a>
+      </div>
+    </div>
+  </section>
+  
+  <!-- Features Section -->
+  <section class="py-16 px-4">
+    <div class="max-w-7xl mx-auto">
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+        <div class="text-center animate__animated animate__fadeInUp" style="animation-delay: 0.2s">
+          <div class="bg-moroccan-red text-white w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4">
+            <i class="fas fa-truck text-2xl"></i>
+          </div>
+          <h3 class="text-xl font-semibold mb-2">Fast Delivery</h3>
+          <p class="text-gray-600">30 minutes or less</p>
+        </div>
+        
+        <div class="text-center animate__animated animate__fadeInUp" style="animation-delay: 0.4s">
+          <div class="bg-moroccan-orange text-white w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4">
+            <i class="fas fa-award text-2xl"></i>
+          </div>
+          <h3 class="text-xl font-semibold mb-2">Authentic Recipes</h3>
+          <p class="text-gray-600">Traditional Moroccan flavors</p>
+        </div>
+        
+        <div class="text-center animate__animated animate__fadeInUp" style="animation-delay: 0.6s">
+          <div class="bg-moroccan-gold text-white w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4">
+            <i class="fas fa-phone text-2xl"></i>
+          </div>
+          <h3 class="text-xl font-semibold mb-2">Easy Ordering</h3>
+          <p class="text-gray-600">WhatsApp integration</p>
+        </div>
+      </div>
+    </div>
+  </section>
+  
+  <!-- Categories Section -->
+  <section class="py-16 px-4">
+    <div class="max-w-7xl mx-auto">
+      <h2 class="text-3xl font-bold text-center mb-12">Order by Category</h2>
+      
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-6">
+        <a href="menu.html?category=breakfast" 
+           class="group relative overflow-hidden rounded-lg shadow-lg hover:shadow-xl transition-all duration-300">
+          <div class="aspect-square">
+            <img src="https://images.unsplash.com/photo-1528207776546-365bb710ee93?w=400&h=400&fit=crop" 
+                 alt="Breakfast" 
+                 class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-300">
+            <div class="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent"></div>
+            <div class="absolute bottom-0 left-0 right-0 p-4 text-white">
+              <h3 class="text-xl font-bold mb-1">Breakfast</h3>
+              <p class="text-sm opacity-90">Start your day right</p>
+            </div>
+          </div>
+        </a>
+        
+        <a href="menu.html?category=lunch" 
+           class="group relative overflow-hidden rounded-lg shadow-lg hover:shadow-xl transition-all duration-300">
+          <div class="aspect-square">
+            <img src="https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?w=400&h=400&fit=crop" 
+                 alt="Lunch" 
+                 class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-300">
+            <div class="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent"></div>
+            <div class="absolute bottom-0 left-0 right-0 p-4 text-white">
+              <h3 class="text-xl font-bold mb-1">Lunch</h3>
+              <p class="text-sm opacity-90">Quick & delicious</p>
+            </div>
+          </div>
+        </a>
+        
+        <a href="menu.html?category=dinner" 
+           class="group relative overflow-hidden rounded-lg shadow-lg hover:shadow-xl transition-all duration-300">
+          <div class="aspect-square">
+            <img src="https://images.unsplash.com/photo-1586190848861-99aa4a171e90?w=400&h=400&fit=crop" 
+                 alt="Dinner" 
+                 class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-300">
+            <div class="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent"></div>
+            <div class="absolute bottom-0 left-0 right-0 p-4 text-white">
+              <h3 class="text-xl font-bold mb-1">Dinner</h3>
+              <p class="text-sm opacity-90">Authentic tajines</p>
+            </div>
+          </div>
+        </a>
+        
+        <a href="menu.html?category=drinks" 
+           class="group relative overflow-hidden rounded-lg shadow-lg hover:shadow-xl transition-all duration-300">
+          <div class="aspect-square">
+            <img src="https://images.unsplash.com/photo-1534487629-4111c847e324?w=400&h=400&fit=crop" 
+                 alt="Drinks" 
+                 class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-300">
+            <div class="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent"></div>
+            <div class="absolute bottom-0 left-0 right-0 p-4 text-white">
+              <h3 class="text-xl font-bold mb-1">Drinks</h3>
+              <p class="text-sm opacity-90">Fresh & refreshing</p>
+            </div>
+          </div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Popular Items Preview -->
+  <section class="py-16 bg-white">
+    <div class="max-w-7xl mx-auto px-4">
+      <div class="flex justify-between items-center mb-12">
+        <h2 class="text-3xl font-bold">Popular Items</h2>
+        <a href="menu.html" class="text-primary hover:underline font-semibold">
+          View All <i class="fas fa-arrow-right ml-1"></i>
+        </a>
+      </div>
+      
+      <div id="popular-items" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+        <!-- Items will be loaded here -->
+      </div>
+      
+      <div class="text-center mt-12">
+        <a href="menu.html" class="inline-block bg-primary hover:bg-red-700 text-white font-bold py-3 px-8 rounded-full transition-all transform hover:scale-105">
+          <i class="fas fa-utensils mr-2"></i>
+          Browse Full Menu
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Special Offers Section -->
+  <section class="py-16 bg-gradient-to-r from-moroccan-red to-moroccan-orange text-white">
+    <div class="max-w-7xl mx-auto px-4 text-center">
+      <h2 class="text-3xl font-bold mb-4">Today's Special Offer</h2>
+      <p class="text-xl mb-8">Get 20% off on your first order!</p>
+      <div class="bg-white/20 backdrop-blur-sm rounded-lg p-6 max-w-md mx-auto mb-8">
+        <h3 class="text-2xl font-bold mb-2">COMBO DEAL</h3>
+        <p class="text-lg mb-4">Tajine + Mint Tea + Bread</p>
+        <p class="text-3xl font-bold">99 MAD <span class="text-lg line-through opacity-75">125 MAD</span></p>
+      </div>
+      <a href="menu.html" class="inline-block bg-white text-moroccan-red hover:bg-gray-100 font-bold py-3 px-8 rounded-full transition-all transform hover:scale-105">
+        Order Now & Save
+      </a>
+    </div>
+  </section>
+
+  <!-- Testimonials Section -->
+  <section class="py-16 bg-white">
+    <div class="max-w-7xl mx-auto px-4">
+      <h2 class="text-3xl font-bold text-center mb-12">What Our Customers Say</h2>
+      
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+        <div class="bg-gray-50 rounded-lg p-6">
+          <div class="flex items-center mb-4">
+            <div class="w-12 h-12 bg-moroccan-gold rounded-full flex items-center justify-center text-white font-bold mr-4">
+              A
+            </div>
+            <div>
+              <h4 class="font-semibold">Ahmed R.</h4>
+              <div class="text-yellow-500">
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star"></i>
+              </div>
+            </div>
+          </div>
+          <p class="text-gray-600">"Best Moroccan food in Marrakech! The tajine is authentic and delivery is always on time."</p>
+        </div>
+        
+        <div class="bg-gray-50 rounded-lg p-6">
+          <div class="flex items-center mb-4">
+            <div class="w-12 h-12 bg-moroccan-green rounded-full flex items-center justify-center text-white font-bold mr-4">
+              F
+            </div>
+            <div>
+              <h4 class="font-semibold">Fatima M.</h4>
+              <div class="text-yellow-500">
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star"></i>
+              </div>
+            </div>
+          </div>
+          <p class="text-gray-600">"Love the convenience! The app is easy to use and the food always arrives hot and fresh."</p>
+        </div>
+        
+        <div class="bg-gray-50 rounded-lg p-6">
+          <div class="flex items-center mb-4">
+            <div class="w-12 h-12 bg-moroccan-orange rounded-full flex items-center justify-center text-white font-bold mr-4">
+              Y
+            </div>
+            <div>
+              <h4 class="font-semibold">Youssef K.</h4>
+              <div class="text-yellow-500">
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star"></i>
+              </div>
+            </div>
+          </div>
+          <p class="text-gray-600">"Great variety of dishes and the WhatsApp ordering feature is brilliant! Highly recommend."</p>
+        </div>
+      </div>
+    </div>
+  </section>
+  
+  <!-- Cart Sidebar -->
+  <div id="cart-sidebar" class="fixed right-0 top-0 h-full w-80 bg-white shadow-2xl transform translate-x-full transition-transform duration-300 z-50">
+    <div class="p-4 border-b flex justify-between items-center">
+      <h3 class="text-xl font-semibold">Your Cart</h3>
+      <button onclick="closeCart()" class="text-gray-500 hover:text-gray-700">
+        <i class="fas fa-times text-xl"></i>
+      </button>
+    </div>
+    
+    <div id="cart-items" class="flex-1 overflow-y-auto p-4">
+      <!-- Cart items will be loaded here -->
+    </div>
+    
+    <div class="border-t p-4">
+      <div class="flex justify-between mb-4">
+        <span class="font-semibold">Subtotal:</span>
+        <span id="cart-subtotal" class="font-bold text-lg">0.00 MAD</span>
+      </div>
+      <button onclick="proceedToCheckout()" 
+              class="w-full bg-primary hover:bg-red-700 text-white font-bold py-3 rounded-lg transition-colors">
+        Proceed to Checkout
+      </button>
+    </div>
+  </div>
+  
+  <!-- Cart Overlay -->
+  <div id="cart-overlay" class="fixed inset-0 bg-black bg-opacity-50 hidden z-40" onclick="closeCart()"></div>
+  
+  <!-- Footer -->
+  <footer class="bg-gray-800 text-white py-8">
+    <div class="max-w-7xl mx-auto px-4 text-center">
+      <p>&copy; 2026 Marrakech Food Delivery. All rights reserved.</p>
+      <div class="mt-4 space-x-4">
+        <a href="#" class="hover:text-moroccan-gold transition-colors">
+          <i class="fab fa-facebook text-xl"></i>
+        </a>
+        <a href="#" class="hover:text-moroccan-gold transition-colors">
+          <i class="fab fa-instagram text-xl"></i>
+        </a>
+        <a href="#" class="hover:text-moroccan-gold transition-colors">
+          <i class="fab fa-whatsapp text-xl"></i>
+        </a>
+      </div>
+    </div>
+  </footer>
+  
+  <!-- JavaScript -->
+  <script src="js/storage.js"></script>
+  <script src="js/cart.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
