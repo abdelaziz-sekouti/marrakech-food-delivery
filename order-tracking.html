@@ -58,12 +58,12 @@
             <a href="menu.html" class="text-gray-600 hover:text-primary transition-colors">Menu</a>
             <a href="order-tracking.html" class="text-gray-600 hover:text-primary transition-colors">Track Order</a>
           </div>
-          <button onclick="openCart()" class="relative p-2 text-gray-600 hover:text-primary transition-colors">
+          <button type="button" onclick="openCart()" class="relative p-2 text-gray-600 hover:text-primary transition-colors" aria-label="Shopping Cart">
             <i class="fas fa-shopping-cart text-xl"></i>
             <span id="cart-count" class="absolute -top-1 -right-1 bg-primary text-white text-xs rounded-full h-5 w-5 flex items-center justify-center">0</span>
           </button>
           
-          <button onclick="toggleMobileMenu()" class="md:hidden p-2 text-gray-600">
+          <button type="button" onclick="toggleMobileMenu()" class="md:hidden p-2 text-gray-600" aria-label="Toggle Menu">
             <i class="fas fa-bars text-xl"></i>
           </button>
         </div>
@@ -96,7 +96,19 @@
     
     <!-- Order Search -->
     <div class="bg-white rounded-lg shadow-lg p-6 mb-8">
-      <h2 class="text-xl font-semibold mb-4">Find Your Order</h2>
+      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between mb-4">
+        <h2 class="text-xl font-semibold mb-2 sm:mb-0">Find Your Order</h2>
+        <div class="flex gap-2">
+          <button type="button" onclick="trackingManager.toggleView('active')" 
+                  class="view-filter-btn px-3 py-1 rounded-lg bg-primary text-white text-sm font-medium transition-all">
+            Active Orders
+          </button>
+          <button type="button" onclick="trackingManager.toggleView('history')" 
+                  class="view-filter-btn px-3 py-1 rounded-lg bg-gray-200 text-gray-700 hover:bg-gray-300 text-sm font-medium transition-all">
+            Order History
+          </button>
+        </div>
+      </div>
       
       <div class="flex flex-col sm:flex-row gap-4">
         <input type="text" 
@@ -104,10 +116,38 @@
                placeholder="Enter order ID or phone number"
                class="flex-1 px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent">
         
-        <button onclick="searchOrder()" 
+        <button type="button" onclick="searchOrder()" 
                 class="bg-primary hover:bg-red-700 text-white font-bold py-2 px-6 rounded-lg transition-colors">
           <i class="fas fa-search mr-2"></i>
           Search
+        </button>
+      </div>
+      
+      <!-- Quick Filters -->
+      <div class="mt-4 flex flex-wrap gap-2">
+        <button type="button" onclick="trackingManager.filterByStatus('all')" 
+                class="status-filter px-3 py-1 rounded-full bg-gray-100 text-gray-700 hover:bg-primary hover:text-white text-sm font-medium transition-all">
+          All Orders
+        </button>
+        <button type="button" onclick="trackingManager.filterByStatus('pending')" 
+                class="status-filter px-3 py-1 rounded-full bg-yellow-100 text-yellow-800 hover:bg-yellow-200 text-sm font-medium transition-all">
+          <i class="fas fa-clock mr-1"></i>
+          Pending
+        </button>
+        <button type="button" onclick="trackingManager.filterByStatus('preparing')" 
+                class="status-filter px-3 py-1 rounded-full bg-blue-100 text-blue-800 hover:bg-blue-200 text-sm font-medium transition-all">
+          <i class="fas fa-fire mr-1"></i>
+          Preparing
+        </button>
+        <button type="button" onclick="trackingManager.filterByStatus('ready')" 
+                class="status-filter px-3 py-1 rounded-full bg-green-100 text-green-800 hover:bg-green-200 text-sm font-medium transition-all">
+          <i class="fas fa-box mr-1"></i>
+          Ready
+        </button>
+        <button type="button" onclick="trackingManager.filterByStatus('delivered')" 
+                class="status-filter px-3 py-1 rounded-full bg-gray-100 text-gray-700 hover:bg-gray-200 text-sm font-medium transition-all">
+          <i class="fas fa-check-circle mr-1"></i>
+          Delivered
         </button>
       </div>
     </div>
@@ -123,9 +163,46 @@
       </div>
     </div>
     
+    <!-- Order Statistics -->
+    <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-8">
+      <div class="bg-white rounded-lg shadow p-4 text-center">
+        <div class="text-2xl font-bold text-primary" id="total-orders">0</div>
+        <div class="text-sm text-gray-600">Total Orders</div>
+      </div>
+      <div class="bg-white rounded-lg shadow p-4 text-center">
+        <div class="text-2xl font-bold text-yellow-600" id="pending-orders">0</div>
+        <div class="text-sm text-gray-600">Pending</div>
+      </div>
+      <div class="bg-white rounded-lg shadow p-4 text-center">
+        <div class="text-2xl font-bold text-blue-600" id="preparing-orders">0</div>
+        <div class="text-sm text-gray-600">Preparing</div>
+      </div>
+      <div class="bg-white rounded-lg shadow p-4 text-center">
+        <div class="text-2xl font-bold text-green-600" id="completed-orders">0</div>
+        <div class="text-sm text-gray-600">Completed</div>
+      </div>
+    </div>
+
     <!-- Recent Orders -->
     <div class="bg-white rounded-lg shadow-lg p-6">
-      <h2 class="text-xl font-semibold mb-4">Recent Orders</h2>
+      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between mb-4">
+        <h2 class="text-xl font-semibold mb-2 sm:mb-0">
+          <span id="orders-title">Recent Orders</span>
+          <span id="orders-count" class="text-sm font-normal text-gray-500 ml-2"></span>
+        </h2>
+        <div class="flex gap-2">
+          <button type="button" onclick="trackingManager.refreshOrders()" 
+                  class="px-3 py-1 rounded-lg bg-gray-100 hover:bg-gray-200 text-gray-700 text-sm font-medium transition-all">
+            <i class="fas fa-sync-alt mr-1"></i>
+            Refresh
+          </button>
+          <button type="button" onclick="trackingManager.exportOrders()" 
+                  class="px-3 py-1 rounded-lg bg-gray-100 hover:bg-gray-200 text-gray-700 text-sm font-medium transition-all">
+            <i class="fas fa-download mr-1"></i>
+            Export
+          </button>
+        </div>
+      </div>
       
       <div id="recent-orders" class="space-y-4">
         <!-- Recent orders will be loaded here -->
@@ -139,6 +216,14 @@
         <a href="menu.html" class="inline-block bg-primary hover:bg-red-700 text-white font-bold py-2 px-6 rounded-lg transition-colors">
           Order Now
         </a>
+      </div>
+      
+      <!-- Load More -->
+      <div id="load-more-container" class="text-center mt-6 hidden">
+        <button type="button" onclick="trackingManager.loadMoreOrders()" 
+                class="bg-gray-100 hover:bg-gray-200 text-gray-700 font-medium py-2 px-6 rounded-lg transition-colors">
+          Load More Orders
+        </button>
       </div>
     </div>
     

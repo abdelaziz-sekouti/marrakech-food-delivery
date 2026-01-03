@@ -52,6 +52,26 @@ function toggleMobileMenu() {
   }
 }
 
+// Setup mobile menu
+function setupMobileMenu() {
+  // Close mobile menu when clicking outside
+  document.addEventListener('click', (e) => {
+    const mobileMenu = document.getElementById('mobile-menu');
+    const menuToggle = e.target.closest('[onclick="toggleMobileMenu()"]');
+    
+    if (isMenuOpen && !mobileMenu.contains(e.target) && !menuToggle) {
+      toggleMobileMenu();
+    }
+  });
+  
+  // Close mobile menu on escape key
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && isMenuOpen) {
+      toggleMobileMenu();
+    }
+  });
+}
+
 // Setup animations on scroll
 function setupAnimations() {
   const observerOptions = {
@@ -391,6 +411,16 @@ function setUrlParameter(name, value) {
   url.searchParams.set(name, value);
   window.history.replaceState({}, '', url);
 }
+// load items from storage manager on menu page
+document.addEventListener('DOMContentLoaded', () => {
+  if (window.location.pathname.endsWith('menu.html')) {
+    const menuItems = StorageManager.getMenuItems();
+    const menuContainer = document.getElementById('menu-container');
+    if (menuContainer) {
+      menuContainer.innerHTML = menuItems.map(item => createMenuItemCard(item)).join('');
+    }
+  }
+});
 
 // Export functions for use in other scripts
 window.MarrakechFood = {

@@ -4,6 +4,10 @@ class TrackingManager {
   constructor() {
     this.currentOrder = null;
     this.allOrders = [];
+    this.currentView = 'active'; // 'active' or 'history'
+    this.currentStatusFilter = 'all';
+    this.displayedOrders = 10;
+    this.autoUpdateInterval = null;
     this.init();
   }
 
@@ -11,7 +15,9 @@ class TrackingManager {
     this.loadOrders();
     this.setupSearch();
     this.displayRecentOrders();
+    this.updateOrderStats();
     this.checkUrlParameters();
+    this.startAutoUpdate();
   }
 
   loadOrders() {
@@ -229,22 +235,40 @@ class TrackingManager {
   displayRecentOrders() {
     const recentOrdersContainer = document.getElementById('recent-orders');
     const noOrdersElement = document.getElementById('no-orders');
+    const ordersTitle = document.getElementById('orders-title');
+    const ordersCount = document.getElementById('orders-count');
+    const loadMoreContainer = document.getElementById('load-more-container');
 
     if (!recentOrdersContainer) return;
 
+    // Filter orders based on current view and status filter
+    let filteredOrders = this.filterOrders();
+    
     // Sort orders by timestamp (most recent first)
-    const sortedOrders = [...this.allOrders].sort((a, b) => 
+    const sortedOrders = filteredOrders.sort((a, b) => 
       new Date(b.timestamp) - new Date(a.timestamp)
     );
 
-    // Show only last 10 orders
-    const recentOrders = sortedOrders.slice(0, 10);
+    // Limit displayed orders
+    const displayOrders = sortedOrders.slice(0, this.displayedOrders);
+    const hasMore = sortedOrders.length > this.displayedOrders;
 
-    if (recentOrders.length === 0) {
+    // Update title and count
+    if (ordersTitle) {
+      ordersTitle.textContent = this.currentView === 'active' ? 'Active Orders' : 'Order History';
+    }
+    if (ordersCount) {
+      ordersCount.textContent = `(${sortedOrders.length})`;
+    }
+
+    if (displayOrders.length === 0) {
       if (noOrdersElement) {
         noOrdersElement.classList.remove('hidden');
       }
       recentOrdersContainer.innerHTML = '';
+      if (loadMoreContainer) {
+        loadMoreContainer.classList.add('hidden');
+      }
       return;
     }
 
@@ -252,28 +276,48 @@ class TrackingManager {
       noOrdersElement.classList.add('hidden');
     }
 
-    recentOrdersContainer.innerHTML = recentOrders.map(order => `
-      <div class="bg-gray-50 rounded-lg p-4 hover:bg-gray-100 transition-colors cursor-pointer"
+    recentOrdersContainer.innerHTML = displayOrders.map(order => `
+      <div class="bg-gray-50 rounded-lg p-4 hover:bg-gray-100 transition-colors cursor-pointer animate__animated animate__fadeIn"
            onclick="trackingManager.selectOrder('${order.orderId}')">
         <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between">
           <div class="flex-1">
             <div class="flex items-center mb-2">
               <h4 class="font-semibold">${order.orderId}</h4>
               <span class="ml-3 inline-flex items-center px-2 py-1 rounded-full text-xs font-medium ${this.getStatusColor(order.status)}">
-                ${this.formatStatus(order.status)}
+                ${this.getStatusIcon(order.status)}
+                <span class="ml-1">${this.formatStatus(order.status)}</span>
               </span>
+              ${this.getUrgencyBadge(order)}
             </div>
-            <p class="text-sm text-gray-600">${order.customer.fullName} • ${new Date(order.timestamp).toLocaleDateString()}</p>
-            <p class="text-sm font-medium text-primary">${MarrakechFood.formatCurrency(order.total)}</p>
+            <p class="text-sm text-gray-600">${order.customer.fullName} • ${this.formatDate(order.timestamp)}</p>
+            <div class="flex items-center gap-4 mt-1">
+              <p class="text-sm font-medium text-primary">${MarrakechFood.formatCurrency(order.total)}</p>
+              <p class="text-xs text-gray-500">${order.items.length} items</p>
+              <p class="text-xs text-gray-500">Est. ${this.getEstimatedDelivery(order)}</p>
+            </div>
           </div>
-          <div class="mt-3 sm:mt-0 sm:ml-4">
-            <button class="bg-primary hover:bg-red-700 text-white px-4 py-2 rounded-lg text-sm transition-colors">
-              Track
+          <div class="mt-3 sm:mt-0 sm:ml-4 flex gap-2">
+            <button onclick="event.stopPropagation(); trackingManager.viewDetails('${order.orderId}')" 
+                    class="bg-gray-100 hover:bg-gray-200 text-gray-700 px-3 py-2 rounded-lg text-sm transition-colors">
+              <i class="fas fa-eye mr-1"></i>
+              Details
             </button>
+            ${order.status !== 'delivered' ? `
+              <button onclick="event.stopPropagation(); trackingManager.sendWhatsAppUpdate('${order.orderId}')" 
+                      class="bg-green-600 hover:bg-green-700 text-white px-3 py-2 rounded-lg text-sm transition-colors">
+                <i class="fab fa-whatsapp mr-1"></i>
+                Update
+              </button>
+            ` : ''}
           </div>
         </div>
       </div>
     `).join('');
+
+    // Show/hide load more button
+    if (loadMoreContainer) {
+      loadMoreContainer.classList.toggle('hidden', !hasMore);
+    }
   }
 
   selectOrder(orderId) {
@@ -427,6 +471,226 @@ class TrackingManager {
     
     printWindow.document.close();
     printWindow.print();
+  }
+
+  // Filter orders based on current view and status
+  filterOrders() {
+    let filtered = [...this.allOrders];
+    
+    // Filter by view (active vs history)
+    if (this.currentView === 'active') {
+      filtered = filtered.filter(order => order.status !== 'delivered');
+    } else {
+      filtered = filtered.filter(order => order.status === 'delivered');
+    }
+    
+    // Filter by status
+    if (this.currentStatusFilter !== 'all') {
+      filtered = filtered.filter(order => order.status === this.currentStatusFilter);
+    }
+    
+    return filtered;
+  }
+
+  // Toggle view between active and history
+  toggleView(view) {
+    this.currentView = view;
+    
+    // Update button styles
+    document.querySelectorAll('.view-filter-btn').forEach(btn => {
+      btn.classList.remove('bg-primary', 'text-white');
+      btn.classList.add('bg-gray-200', 'text-gray-700');
+    });
+    
+    event.target.classList.remove('bg-gray-200', 'text-gray-700');
+    event.target.classList.add('bg-primary', 'text-white');
+    
+    this.displayedOrders = 10; // Reset pagination
+    this.displayRecentOrders();
+  }
+
+  // Filter by status
+  filterByStatus(status) {
+    this.currentStatusFilter = status;
+    
+    // Update button styles
+    document.querySelectorAll('.status-filter').forEach(btn => {
+      btn.classList.remove('bg-primary', 'text-white');
+      // Reset to original colors
+      const originalClasses = {
+        'all': 'bg-gray-100 text-gray-700',
+        'pending': 'bg-yellow-100 text-yellow-800',
+        'preparing': 'bg-blue-100 text-blue-800',
+        'ready': 'bg-green-100 text-green-800',
+        'delivered': 'bg-gray-100 text-gray-700'
+      };
+      
+      const btnStatus = btn.getAttribute('onclick').match(/'([^']+)'/)[1];
+      btn.className = `status-filter px-3 py-1 rounded-full ${originalClasses[btnStatus]} hover:bg-primary hover:text-white text-sm font-medium transition-all`;
+    });
+    
+    // Highlight selected filter
+    event.target.classList.remove('bg-gray-100', 'text-gray-700', 'bg-yellow-100', 'text-yellow-800', 'bg-blue-100', 'text-blue-800', 'bg-green-100', 'text-green-800');
+    event.target.classList.add('bg-primary', 'text-white');
+    
+    this.displayedOrders = 10; // Reset pagination
+    this.displayRecentOrders();
+  }
+
+  // View order details
+  viewDetails(orderId) {
+    const order = this.allOrders.find(o => o.orderId === orderId);
+    if (order) {
+      this.currentOrder = order;
+      this.displayOrderDetails(order);
+      
+      // Scroll to order details
+      document.getElementById('current-order').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  }
+
+  // Load more orders
+  loadMoreOrders() {
+    this.displayedOrders += 10;
+    this.displayRecentOrders();
+  }
+
+  // Refresh orders
+  refreshOrders() {
+    this.loadOrders();
+    this.displayRecentOrders();
+    this.updateOrderStats();
+    MarrakechFood.showNotification('Orders refreshed', 'success');
+  }
+
+  // Export orders
+  exportOrders() {
+    const data = {
+      exportDate: new Date().toISOString(),
+      orders: this.filterOrders(),
+      totalOrders: this.filterOrders().length,
+      statistics: this.getStatistics()
+    };
+    
+    const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = `marrakech-food-orders-${new Date().toISOString().split('T')[0]}.json`;
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    URL.revokeObjectURL(url);
+    
+    MarrakechFood.showNotification('Orders exported successfully', 'success');
+  }
+
+  // Update order statistics
+  updateOrderStats() {
+    const stats = this.getStatistics();
+    
+    document.getElementById('total-orders').textContent = stats.total;
+    document.getElementById('pending-orders').textContent = stats.pending;
+    document.getElementById('preparing-orders').textContent = stats.preparing;
+    document.getElementById('completed-orders').textContent = stats.delivered;
+  }
+
+  // Get order statistics
+  getStatistics() {
+    return {
+      total: this.allOrders.length,
+      pending: this.allOrders.filter(o => o.status === 'pending').length,
+      preparing: this.allOrders.filter(o => o.status === 'preparing').length,
+      delivered: this.allOrders.filter(o => o.status === 'delivered').length
+    };
+  }
+
+  // Get urgency badge
+  getUrgencyBadge(order) {
+    if (order.status === 'delivered') return '';
+    
+    const orderTime = new Date(order.timestamp);
+    const now = new Date();
+    const elapsedMinutes = (now - orderTime) / (1000 * 60);
+    
+    if (elapsedMinutes > 30 && order.status === 'pending') {
+      return '<span class="ml-2 bg-red-100 text-red-800 px-2 py-1 rounded-full text-xs font-medium">Urgent</span>';
+    } else if (elapsedMinutes > 20 && order.status === 'preparing') {
+      return '<span class="ml-2 bg-orange-100 text-orange-800 px-2 py-1 rounded-full text-xs font-medium">Priority</span>';
+    }
+    
+    return '';
+  }
+
+  // Format date
+  formatDate(timestamp) {
+    const date = new Date(timestamp);
+    const now = new Date();
+    const diffTime = Math.abs(now - date);
+    const diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24));
+    
+    if (diffDays === 1) {
+      return 'Today';
+    } else if (diffDays === 2) {
+      return 'Yesterday';
+    } else if (diffDays <= 7) {
+      return `${diffDays - 1} days ago`;
+    } else {
+      return date.toLocaleDateString();
+    }
+  }
+
+  // Start auto-update for active orders
+  startAutoUpdate() {
+    // Update every 30 seconds for active orders
+    this.autoUpdateInterval = setInterval(() => {
+      this.simulateOrderProgress();
+      this.refreshOrders();
+    }, 30000);
+  }
+
+  // Simulate order progress (for demo purposes)
+  simulateOrderProgress() {
+    const activeOrders = this.allOrders.filter(order => order.status !== 'delivered');
+    
+    activeOrders.forEach(order => {
+      const random = Math.random();
+      if (random < 0.1) { // 10% chance of progress
+        const statuses = ['pending', 'preparing', 'ready', 'delivered'];
+        const currentIndex = statuses.indexOf(order.status);
+        
+        if (currentIndex < statuses.length - 1) {
+          order.status = statuses[currentIndex + 1];
+          
+          // Update in storage
+          const orders = StorageManager.getOrders();
+          const orderIndex = orders.findIndex(o => o.orderId === order.orderId);
+          if (orderIndex > -1) {
+            orders[orderIndex] = order;
+            StorageManager.setOrders(orders);
+          }
+          
+          // Show notification for status change
+          if (order.customer.whatsapp === this.getCurrentCustomerPhone()) {
+            MarrakechFood.showNotification(`Order ${order.orderId} is now ${this.formatStatus(order.status)}`, 'info');
+          }
+        }
+      }
+    });
+  }
+
+  // Get current customer phone (from localStorage or session)
+  getCurrentCustomerPhone() {
+    // This would normally come from user authentication
+    return localStorage.getItem('customer_phone') || '';
+  }
+
+  // Stop auto-update
+  stopAutoUpdate() {
+    if (this.autoUpdateInterval) {
+      clearInterval(this.autoUpdateInterval);
+      this.autoUpdateInterval = null;
+    }
   }
 
   createPrintContent(order) {

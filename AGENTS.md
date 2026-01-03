@@ -1,75 +1,44 @@
-# AGENTS.md - Marrakech Food Delivery Project
+# AGENTS.md - Marrakech Food Delivery
 
-This file contains guidelines and commands for agentic coding agents working on this HTML5, Tailwind CSS, and Vanilla JavaScript restaurant ordering website.
+**Stack**: HTML5, Tailwind CSS, Vanilla JavaScript | **Storage**: LocalStorage | **Design**: Mobile-first
 
-## Project Overview
-- **Stack**: HTML5, Tailwind CSS, Vanilla JavaScript
-- **Purpose**: Full-featured Restaurant Ordering & Home Delivery website
-- **Data Storage**: LocalStorage (simulated backend)
-- **Design**: Mobile-first, optimized for smartphones
+## Commands
 
-## Build & Development Commands
-
-Since this is a static HTML/CSS/JS project, there are no traditional build commands. Use these for development:
-
-### Local Development
+### Development
 ```bash
-# Start a local development server (recommended)
-npx serve . -p 3000
-
-# Alternative: Python simple server
-python -m http.server 8000
-
-# Alternative: Live Server in VS Code
-# Use the Live Server extension
+npx serve . -p 3000              # Local server (recommended)
+python -m http.server 8000       # Alternative server
 ```
 
-### Testing
+### Validation
 ```bash
-# No automated test framework configured
-# Manual testing required:
-# 1. Test LocalStorage persistence
-# 2. Test mobile responsiveness
-# 3. Test cart functionality
-# 4. Test checkout flow
+npx html-validate *.html         # HTML validation
+npx stylelint "**/*.css"         # CSS linting (if configured)
+npx eslint "*.js"                # JavaScript linting (if configured)
 ```
 
-### Linting & Code Quality
-```bash
-# HTML validation
-npx html-validate *.html
-
-# CSS linting (if Stylelint added)
-npx stylelint "**/*.css"
-
-# JavaScript linting (if ESLint added)
-npx eslint "*.js"
-```
+### Testing (Manual)
+- LocalStorage persistence across refreshes
+- Mobile responsiveness (≤768px breakpoint)
+- Cart add/remove functionality
+- Checkout form validation
+- WhatsApp integration
 
 ## Code Style Guidelines
 
-### HTML Structure
+### HTML & CSS
 - Use semantic HTML5 elements (`<header>`, `<nav>`, `<main>`, `<section>`, `<article>`, `<footer>`)
-- Follow mobile-first responsive design principles
-- Include proper meta tags for viewport and SEO
-- Use clean, indented structure with 2-space tabs
-- Add meaningful alt text for all images
+- Mobile-first responsive design: `sm:`, `md:`, `lg:`, `xl:` prefixes
+- Tailwind CSS utilities primarily, custom CSS only for animations/overrides
+- 2-space indentation, meaningful alt text for images
+- Warm appetizing colors (reds, oranges, yellows) for food theme
 
-### CSS/Tailwind Guidelines
-- Use Tailwind CSS utility classes primarily
-- Add custom CSS only for complex animations or specific overrides
-- Follow mobile-first approach: `sm:`, `md:`, `lg:`, `xl:` prefixes
-- Use consistent spacing scale (4, 8, 12, 16, 20, 24, 32, 40, 48, 64)
-- Color scheme: Use warm, appetizing colors (reds, oranges, yellows) for food
-- Typography: Clean, readable fonts with proper hierarchy
-
-### JavaScript Conventions
-- Use modern ES6+ features (arrow functions, destructuring, template literals)
-- Follow functional programming patterns where possible
-- Use descriptive variable and function names (camelCase)
-- Implement proper error handling with try-catch blocks
-- Use LocalStorage API for data persistence
-- Modular code with separate concerns (menu, cart, checkout, etc.)
+### JavaScript
+- ES6+ features: arrow functions, destructuring, template literals
+- camelCase variables/functions, UPPER_SNAKE_CASE constants
+- Modular code with separate concerns (menu, cart, checkout, storage)
+- Use StorageManager for LocalStorage operations
+- Global MarrakechFood object for shared utilities
 
 ### File Organization
 ```
@@ -146,59 +115,44 @@ npx eslint "*.js"
 
 ### Error Handling
 - Always validate LocalStorage data before use
-- Provide user-friendly error messages
+- Provide user-friendly error messages via `showNotification()`
 - Implement fallbacks for missing data
 - Use console.error for debugging, but don't expose to users
 - Handle network errors gracefully for image loading
 
-### Performance Guidelines
-- Optimize images for web (use Unsplash with appropriate sizing)
-- Implement lazy loading for menu items
-- Minimize DOM manipulations
-- Use event delegation for dynamic content
-- Cache frequently accessed LocalStorage data
-
-### Accessibility
-- Use proper ARIA labels for interactive elements
-- Ensure keyboard navigation support
-- Provide sufficient color contrast
-- Add focus states for all interactive elements
-- Use semantic HTML for screen readers
-
-### Security Considerations
-- Sanitize all user inputs before storing in LocalStorage
-- Validate phone numbers and addresses
-- Use HTTPS for all external resources
-- Implement XSS protection for dynamic content
+### Performance, Accessibility & Security
+- Optimize images (Unsplash sizing), implement lazy loading
+- Minimize DOM manipulations, use event delegation
+- Cache LocalStorage data, sanitize user inputs
+- Use ARIA labels, ensure keyboard navigation
+- Provide color contrast, add focus states
+- Validate phone/addresses, use HTTPS, XSS protection
 
 ### WhatsApp Integration
-- Format WhatsApp messages properly
-- Include order details in WhatsApp message
-- Use WhatsApp API URL format: `https://wa.me/212XXXXXXXXX?text=message`
+- Format messages properly, include order details
+- Use API URL: `https://wa.me/212XXXXXXXXX?text=message`
 - URL-encode all message content
 
 ### Animation Guidelines
 - Use Animate.css for entrance animations
-- Implement smooth transitions for cart drawer
-- Add success animations (confetti/checkmark) for orders
-- Keep animations subtle and performance-friendly
-- Respect user's `prefers-reduced-motion` setting
+- Smooth cart drawer transitions, success animations
+- Keep animations subtle, respect `prefers-reduced-motion`
 
 ## Testing Checklist
-- [ ] LocalStorage persistence across page refreshes
-- [ ] Mobile responsiveness on all pages
+- [ ] LocalStorage persistence across refreshes
+- [ ] Mobile responsiveness (≤768px breakpoint)
 - [ ] Cart add/remove functionality
 - [ ] Menu filtering by category
 - [ ] Checkout form validation
 - [ ] WhatsApp integration working
 - [ ] Order tracking display
-- [ ] Success animations trigger correctly
+- [ ] Success animations trigger
 - [ ] Smooth scrolling behavior
 - [ ] Image loading and fallbacks
 
 ## Common Issues & Solutions
-- **LocalStorage cleared**: Implement data recovery warnings
-- **Cart not updating**: Check event listeners and DOM updates
-- **Images not loading**: Verify Unsplash URLs and implement fallbacks
-- **Mobile menu issues**: Test viewport meta tag and responsive breakpoints
-- **WhatsApp formatting**: Ensure proper URL encoding and message structure
+- **LocalStorage cleared**: Data recovery warnings
+- **Cart not updating**: Check event listeners/DOM updates
+- **Images not loading**: Verify Unsplash URLs/fallbacks
+- **Mobile menu issues**: Test viewport meta tag/breakpoints
+- **WhatsApp formatting**: Proper URL encoding/message structure

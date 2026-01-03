@@ -6,7 +6,8 @@ const STORAGE_KEYS = {
   CART: 'marrakech_cart',
   ORDERS: 'marrakech_orders',
   CURRENT_ORDER: 'marrakech_current_order',
-  USER_PREFERENCES: 'marrakech_user_preferences'
+  USER_PREFERENCES: 'marrakech_user_preferences',
+  WISHLIST: 'marrakech_wishlist'
 };
 
 // Default Menu Items
@@ -199,6 +200,249 @@ const DEFAULT_MENU_ITEMS = [
     category: 'lunch',
     image: 'https://images.unsplash.com/photo-1528735602780-2552fd46c7af?w=400&h=300&fit=crop',
     available: true
+  },
+  {
+    id: 'beef-tagine',
+    name: 'Beef Prune Tajine',
+    price: 95.00,
+    description: 'Slow-cooked beef with sweet prunes and toasted almonds',
+    category: 'dinner',
+    image: 'https://images.unsplash.com/photo-1546833999-b03f3e44c9e2?w=400&h=300&fit=crop',
+    available: true
+  },
+  {
+    id: 'fish-tagine',
+    name: 'Fish Chermoula',
+    price: 85.00,
+    description: 'Fresh fish with chermoula marinade and vegetables',
+    category: 'dinner',
+    image: 'https://images.unsplash.com/photo-1496116218687-511012aa5f23?w=400&h=300&fit=crop',
+    available: true
+  },
+  {
+    id: 'kebab-chicken',
+    name: 'Chicken Brochettes',
+    price: 65.00,
+    description: 'Marinated chicken skewers with grilled vegetables',
+    category: 'dinner',
+    image: 'https://images.unsplash.com/photo-1562967914-eb82221dfb92?w=400&h=300&fit=crop',
+    available: true
+  },
+  {
+    id: 'kebab-lamb',
+    name: 'Lamb Brochettes',
+    price: 75.00,
+    description: 'Tender lamb skewers with Moroccan spices and herbs',
+    category: 'dinner',
+    image: 'https://images.unsplash.com/photo-1544025162-d76694265947?w=400&h=300&fit=crop',
+    available: true
+  },
+  {
+    id: 'briouats-chicken',
+    name: 'Chicken Briouats',
+    price: 40.00,
+    description: 'Crispy pastry rolls filled with spiced chicken and almonds',
+    category: 'dinner',
+    image: 'https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?w=400&h=300&fit=crop',
+    available: true
+  },
+  {
+    id: 'briouats-cheese',
+    name: 'Cheese Briouats',
+    price: 35.00,
+    description: 'Crispy pastry triangles with goat cheese and honey',
+    category: 'dinner',
+    image: 'https://images.unsplash.com/photo-1586201375761-838650a14fd0?w=400&h=300&fit=crop',
+    available: true
+  },
+  {
+    id: 'zaalouk',
+    name: 'Zaalouk Salad',
+    price: 30.00,
+    description: 'Smoked eggplant salad with tomatoes and garlic',
+    category: 'lunch',
+    image: 'https://images.unsplash.com/photo-1512621776951-a57141f2eefd?w=400&h=300&fit=crop',
+    available: true
+  },
+  {
+    id: 'taktouka',
+    name: 'Taktouka Salad',
+    price: 25.00,
+    description: 'Cooked tomatoes and bell peppers with spices',
+    category: 'lunch',
+    image: 'https://images.unsplash.com/photo-1540420773420-3366772f4999?w=400&h=300&fit=crop',
+    available: true
+  },
+  {
+    id: 'carrot-salad',
+    name: 'Moroccan Carrot Salad',
+    price: 25.00,
+    description: 'Spiced carrot salad with citrus and fresh herbs',
+    category: 'lunch',
+    image: 'https://images.unsplash.com/photo-1550304943-4f24f20dd9a6?w=400&h=300&fit=crop',
+    available: true
+  },
+  {
+    id: 'beet-salad',
+    name: 'Beetroot Salad',
+    price: 30.00,
+    description: 'Roasted beets with orange and cumin dressing',
+    category: 'lunch',
+    image: 'https://images.unsplash.com/photo-1464349095431-e9b21285d529?w=400&h=300&fit=crop',
+    available: true
+  },
+  {
+    id: 'hummus',
+    name: 'Moroccan Hummus',
+    price: 35.00,
+    description: 'Creamy chickpea dip with tahini and olive oil',
+    category: 'lunch',
+    image: 'https://images.unsplash.com/photo-1528735602780-2552fd46c7af?w=400&h=300&fit=crop',
+    available: true
+  },
+  {
+    id: 'khobz-bread',
+    name: 'Moroccan Bread',
+    price: 15.00,
+    description: 'Freshly baked traditional Moroccan flatbread',
+    category: 'lunch',
+    image: 'https://images.unsplash.com/photo-1509440159596-0249088772ff?w=400&h=300&fit=crop',
+    available: true
+  },
+  {
+    id: 'pancake-baghrir',
+    name: 'Baghrir Pancakes',
+    price: 30.00,
+    description: 'Thousand-hole pancakes with butter and honey',
+    category: 'breakfast',
+    image: 'https://images.unsplash.com/photo-1528207776546-365bb710ee93?w=400&h=300&fit=crop',
+    available: true
+  },
+  {
+    id: 'harcha',
+    name: 'Harcha',
+    price: 25.00,
+    description: 'Semolina flatbread with butter and honey',
+    category: 'breakfast',
+    image: 'https://images.unsplash.com/photo-1586201375761-838650a14fd0?w=400&h=300&fit=crop',
+    available: true
+  },
+  {
+    id: 'eggs-berber',
+    name: 'Berber Eggs',
+    price: 40.00,
+    description: 'Eggs cooked with tomatoes, peppers, and spices',
+    category: 'breakfast',
+    image: 'https://images.unsplash.com/photo-1586239850530-be8a29c5b4d8?w=400&h=300&fit=crop',
+    available: true
+  },
+  {
+    id: 'pomegranate-juice',
+    name: 'Pomegranate Juice',
+    price: 25.00,
+    description: 'Fresh pomegranate juice - rich and antioxidant',
+    category: 'drinks',
+    image: 'https://images.unsplash.com/photo-1613478223719-2ab802602423?w=400&h=300&fit=crop',
+    available: true
+  },
+  {
+    id: 'lemonade-mint',
+    name: 'Mint Lemonade',
+    price: 20.00,
+    description: 'Refreshing lemonade with fresh mint leaves',
+    category: 'drinks',
+    image: 'https://images.unsplash.com/photo-1544145945-f90425340c7e?w=400&h=300&fit=crop',
+    available: true
+  },
+  {
+    id: 'almond-milk',
+    name: 'Almond Milk Drink',
+    price: 30.00,
+    description: 'Traditional almond milk with orange blossom water',
+    category: 'drinks',
+    image: 'https://images.unsplash.com/photo-1528975482016-f49eeebf22af?w=400&h=300&fit=crop',
+    available: true
+  },
+  {
+    id: 'date-milk',
+    name: 'Date Milkshake',
+    price: 35.00,
+    description: 'Creamy milkshake with Medjool dates and vanilla',
+    category: 'drinks',
+    image: 'https://images.unsplash.com/photo-1551024601-b1d64c8e5197?w=400&h=300&fit=crop',
+    available: true
+  },
+  {
+    id: 'vegetarian-couscous',
+    name: 'Vegetarian Couscous',
+    price: 65.00,
+    description: 'Couscous with seven vegetables and chickpeas',
+    category: 'dinner',
+    image: 'https://images.unsplash.com/photo-1586201375761-838650a14fd0?w=400&h=300&fit=crop',
+    available: true
+  },
+  {
+    id: 'mechoui-lamb',
+    name: 'Mechoui Lamb',
+    price: 120.00,
+    description: 'Slow-roasted whole lamb with spices and herbs',
+    category: 'dinner',
+    image: 'https://images.unsplash.com/photo-1546833999-b03f3e44c9e2?w=400&h=300&fit=crop',
+    available: true
+  },
+  {
+    id: 'merguez-sandwich',
+    name: 'Merguez Sandwich',
+    price: 50.00,
+    description: 'Spicy lamb sausage sandwich with harissa and fries',
+    category: 'lunch',
+    image: 'https://images.unsplash.com/photo-1528735602780-2552fd46c7af?w=400&h=300&fit=crop',
+    available: true
+  },
+  {
+    id: 'stuffed-peppers',
+    name: 'Stuffed Bell Peppers',
+    price: 55.00,
+    description: 'Bell peppers stuffed with rice, meat, and herbs',
+    category: 'dinner',
+    image: 'https://images.unsplash.com/photo-1540420773420-3366772f4999?w=400&h=300&fit=crop',
+    available: true
+  },
+  {
+    id: 'olive-salad',
+    name: 'Moroccan Olive Mix',
+    price: 20.00,
+    description: 'Assorted olives with herbs and lemon',
+    category: 'lunch',
+    image: 'https://images.unsplash.com/photo-1511688878353-3a2f5be94cd7?w=400&h=300&fit=crop',
+    available: true
+  },
+  {
+    id: 'fava-bean-salad',
+    name: 'Fava Bean Salad',
+    price: 35.00,
+    description: 'Fresh fava beans with cumin and olive oil',
+    category: 'lunch',
+    image: 'https://images.unsplash.com/photo-1464349095431-e9b21285d529?w=400&h=300&fit=crop',
+    available: true
+  },
+  {
+    id: 'watermelon-juice',
+    name: 'Watermelon Juice',
+    price: 18.00,
+    description: 'Fresh watermelon juice with mint',
+    category: 'drinks',
+    image: 'https://images.unsplash.com/photo-1580984969071-a8da5656c2fb?w=400&h=300&fit=crop',
+    available: true
+  },
+  {
+    id: 'ginger-tea',
+    name: 'Ginger Tea',
+    price: 15.00,
+    description: 'Spiced ginger tea with honey and lemon',
+    category: 'drinks',
+    image: 'https://images.unsplash.com/photo-1534487629-4111c847e324?w=400&h=300&fit=crop',
+    available: true
   }
 ];
 
@@ -222,9 +466,23 @@ class StorageManager {
   // Get and Set Menu Items
   static getMenuItems() {
     try {
-      return JSON.parse(localStorage.getItem(STORAGE_KEYS.MENU_ITEMS) || '[]');
+      const stored = localStorage.getItem(STORAGE_KEYS.MENU_ITEMS);
+      console.log('Storage key:', STORAGE_KEYS.MENU_ITEMS);
+      console.log('Stored data exists:', !!stored);
+      
+      if (stored) {
+        const parsed = JSON.parse(stored);
+        console.log('Parsed items from storage:', parsed.length);
+        return parsed;
+      } else {
+        console.log('No stored items found, using defaults');
+        this.setMenuItems(DEFAULT_MENU_ITEMS);
+        return DEFAULT_MENU_ITEMS;
+      }
     } catch (error) {
       console.error('Error getting menu items:', error);
+      console.log('Using default menu items due to error');
+      this.setMenuItems(DEFAULT_MENU_ITEMS);
       return DEFAULT_MENU_ITEMS;
     }
   }
@@ -327,6 +585,24 @@ class StorageManager {
     return totalSize;
   }
 
+  // Get and Set Wishlist
+  static getWishlist() {
+    try {
+      return JSON.parse(localStorage.getItem(STORAGE_KEYS.WISHLIST) || '[]');
+    } catch (error) {
+      console.error('Error getting wishlist:', error);
+      return [];
+    }
+  }
+
+  static saveWishlist(wishlist) {
+    try {
+      localStorage.setItem(STORAGE_KEYS.WISHLIST, JSON.stringify(wishlist));
+    } catch (error) {
+      console.error('Error saving wishlist:', error);
+    }
+  }
+
   // Export/Import functionality
   static exportData() {
     const data = {
@@ -334,7 +610,8 @@ class StorageManager {
       cart: this.getCart(),
       orders: this.getOrders(),
       currentOrder: this.getCurrentOrder(),
-      userPreferences: this.getUserPreferences()
+      userPreferences: this.getUserPreferences(),
+      wishlist: this.getWishlist()
     };
     return JSON.stringify(data, null, 2);
   }
@@ -348,6 +625,7 @@ class StorageManager {
       if (data.orders) this.setOrders(data.orders);
       if (data.currentOrder) this.setCurrentOrder(data.currentOrder);
       if (data.userPreferences) this.setUserPreferences(data.userPreferences);
+      if (data.wishlist) this.saveWishlist(data.wishlist);
       
       return true;
     } catch (error) {
